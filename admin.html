@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff panel - Talash</title>
+  <meta name="description" content="Staff review claims and mark items as returned.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 6h15l7 7v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z' fill='%233B3F9E'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Header: the same on every page -->
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="index.html" aria-label="Talash, go to the home page">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h15l7 7v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#3B3F9E"/><circle cx="21.5" cy="10.5" r="1.8" fill="#FFFFFF"/><circle cx="13" cy="17.5" r="4.2" fill="none" stroke="#FFFFFF" stroke-width="2"/><path d="M16.2 20.7L20.5 25" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span class="brand-name">Talash</span>
+        <span class="brand-ur" lang="ur" dir="rtl">تلاش</span>
+      </a>
+      <button id="navToggle" class="btn btn-ghost nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
+      <nav id="siteNav" class="site-nav" aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="browse.html">Browse</a></li>
+          <li><a href="report-lost.html">Report lost</a></li>
+          <li><a href="report-found.html">Report found</a></li>
+          <li data-auth="in" hidden><a href="dashboard.html">Dashboard</a></li>
+          <li data-role="admin" hidden><a href="admin.html">Admin</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+        <div class="nav-actions">
+          <span data-auth="out"><a class="btn btn-ghost" href="login.html">Log in</a><a class="btn btn-primary" href="signup.html">Sign up</a></span>
+          <span data-auth="in" hidden><span class="hello">Hi, <span id="navName"></span></span><button id="logoutBtn" class="btn btn-ghost" type="button">Log out</button></span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+
+  <main id="main" class="container section">
+    <div class="page-head">
+      <h1>Staff panel</h1>
+      <p class="lead">Check each claim, then approve or reject it. Mark an item as returned after the owner collects it.</p>
+    </div>
+    <div id="admin"></div>
+  </main>
+
+  <!-- Footer: the same on every page -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p><strong>Talash</strong> <span lang="ur" dir="rtl">(تلاش)</span></p>
+        <p>Find it. Claim it. Get it back.</p>
+        <p class="muted">A student project for Human Computer Interaction. All items and accounts are sample data.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="browse.html">Browse</a></li>
+          <li><a href="report-lost.html">Report lost</a></li>
+          <li><a href="report-found.html">Report found</a></li>
+          <li><a href="about.html">About and pricing</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    var user = requireLogin();
+    if (user && user.role !== 'admin') {
+      $('#admin').innerHTML = '<div class="empty"><h2>This page is for campus staff</h2><p>You are logged in as a student. Go back to your dashboard.</p><a class="btn btn-primary" href="dashboard.html">My dashboard</a></div>';
+    } else if (user) {
+      draw();
+    }
+
+    function norm(t) { return String(t).toLowerCase().replace(/[^a-z0-9 ]/g, '').trim(); }
+    function looksSame(given, expected) {
+      var g = norm(given), e = norm(expected);
+      return !!g && !!e && (g.indexOf(e) !== -1 || e.indexOf(g) !== -1);
+    }
+
+    function draw() {
+      var items = getItems(), claims = getClaims();
+      var pending = claims.filter(function (c) { return c.status === 'Pending'; });
+      var approved = claims.filter(function (c) { return c.status === 'Approved'; });
+      var returned = claims.filter(function (c) { return c.status === 'Returned'; });
+      var openLost = items.filter(function (i) { return i.kind === 'lost' && i.status === 'Searching'; });
+
+      var html = '<div class="stats">' +
+        '<div class="stat"><strong>' + pending.length + '</strong>Claims to review</div>' +
+        '<div class="stat"><strong>' + approved.length + '</strong>Waiting for pick-up</div>' +
+        '<div class="stat"><strong>' + returned.length + '</strong>Items returned</div>' +
+        '<div class="stat"><strong>' + openLost.length + '</strong>Open lost reports</div></div>';
+
+      html += '<section aria-labelledby="h-review" style="margin-bottom:32px"><h2 id="h-review">Claims to review</h2>';
+      if (!pending.length) {
+        html += '<div class="empty"><p>No claims are waiting. New claims will appear here.</p></div>';
+      } else {
+        html += '<ul class="list">' + pending.map(function (c) {
+          var item = getItem(c.itemId);
+          if (!item) return '';
+          var same = looksSame(c.answer, item.answer);
+          var verdict = same ? '<span class="badge badge-ok">' + ICONS.check + '<span>Answers look the same</span></span>'
+                             : '<span class="badge badge-bad">' + ICONS.x + '<span>Answers are different</span></span>';
+          return '<li class="row-card" data-claim="' + escapeHTML(c.id) + '">' + picHTML(item, 'mini') +
+            '<div><h3>' + escapeHTML(item.name) + '</h3>' +
+              '<p>Claimed by ' + escapeHTML(c.name) + ' (' + escapeHTML(c.email) + ') on ' + escapeHTML(formatDate(c.date)) + '</p>' +
+              '<dl class="compare"><dt>Question</dt><dd>' + escapeHTML(item.question) + '</dd>' +
+              '<dt>Finder\'s answer</dt><dd>' + escapeHTML(item.answer) + '</dd>' +
+              '<dt>Claimant\'s answer</dt><dd>' + escapeHTML(c.answer) + '</dd></dl>' + '<p style="margin-top:8px">' + verdict + '</p></div>' +
+            '<div class="row-actions"><button type="button" class="btn btn-primary" data-act="approve">Approve claim</button>' +
+            '<button type="button" class="btn btn-ghost" data-act="reject">Reject claim</button></div></li>';
+        }).join('') + '</ul>';
+      }
+      html += '</section>';
+
+      html += '<section aria-labelledby="h-pick"><h2 id="h-pick">Approved and waiting for pick-up</h2>';
+      if (!approved.length) {
+        html += '<div class="empty"><p>No approved claims are waiting for pick-up.</p></div>';
+      } else {
+        html += '<ul class="list">' + approved.map(function (c) {
+          var item = getItem(c.itemId);
+          if (!item) return '';
+          return '<li class="row-card" data-claim="' + escapeHTML(c.id) + '">' + picHTML(item, 'mini') +
+            '<div><h3>' + escapeHTML(item.name) + '</h3><p>Approved for ' + escapeHTML(c.name) + ' (' + escapeHTML(c.email) + ')</p></div>' +
+            '<div class="row-actions"><button type="button" class="btn btn-accent" data-act="return">Mark as returned</button></div></li>';
+        }).join('') + '</ul>';
+      }
+      html += '</section>';
+      $('#admin').innerHTML = html;
+    }
+
+    // One click handler for all the buttons in the lists
+    $('#admin').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-act]');
+      if (!btn) return;
+      var card = btn.closest('[data-claim]');
+      var claims = getClaims(), items = getItems();
+      var claim = claims.filter(function (c) { return c.id === card.dataset.claim; })[0];
+      var item = items.filter(function (i) { return i.id === claim.itemId; })[0];
+      var act = btn.dataset.act;
+
+      var texts = {
+        approve: { title: 'Approve this claim?', message: 'The owner will see the pick-up details for "' + item.name + '". Other claims for this item will be closed.', confirmText: 'Approve claim' },
+        reject: { title: 'Reject this claim?', message: 'The student will see that the claim was rejected.', confirmText: 'Reject claim', danger: true },
+        'return': { title: 'Mark as returned?', message: 'Do this only after the owner has collected "' + item.name + '".', confirmText: 'Mark as returned' }
+      };
+      confirmDialog(texts[act]).then(function (yes) {
+        if (!yes) return;
+        var message = '';
+        if (act === 'approve') {
+          claim.status = 'Approved'; item.status = 'Reserved';
+          var closed = 0;
+          claims.forEach(function (c) {
+            if (c.itemId === item.id && c.id !== claim.id && c.status === 'Pending') { c.status = 'Rejected'; c.note = 'Another claim was approved for this item.'; closed++; }
+          });
+          message = 'Claim approved.' + (closed ? ' ' + closed + ' other claim closed.' : '');
+        } else if (act === 'reject') {
+          claim.status = 'Rejected'; claim.note = 'Your answer did not match the finder\'s answer.';
+          message = 'Claim rejected.';
+        } else {
+          claim.status = 'Returned'; item.status = 'Returned';
+          message = 'Item marked as returned.';
+        }
+        saveClaims(claims); saveItems(items);
+        draw();
+        toast(message);
+      });
+    });
+  </script>
+</body>
+</html>

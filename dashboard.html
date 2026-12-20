@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My dashboard - Talash</title>
+  <meta name="description" content="Your reports and claims on Talash.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 6h15l7 7v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z' fill='%233B3F9E'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Header: the same on every page -->
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="index.html" aria-label="Talash, go to the home page">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h15l7 7v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#3B3F9E"/><circle cx="21.5" cy="10.5" r="1.8" fill="#FFFFFF"/><circle cx="13" cy="17.5" r="4.2" fill="none" stroke="#FFFFFF" stroke-width="2"/><path d="M16.2 20.7L20.5 25" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span class="brand-name">Talash</span>
+        <span class="brand-ur" lang="ur" dir="rtl">تلاش</span>
+      </a>
+      <button id="navToggle" class="btn btn-ghost nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
+      <nav id="siteNav" class="site-nav" aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="browse.html">Browse</a></li>
+          <li><a href="report-lost.html">Report lost</a></li>
+          <li><a href="report-found.html">Report found</a></li>
+          <li data-auth="in" hidden><a href="dashboard.html">Dashboard</a></li>
+          <li data-role="admin" hidden><a href="admin.html">Admin</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+        <div class="nav-actions">
+          <span data-auth="out"><a class="btn btn-ghost" href="login.html">Log in</a><a class="btn btn-primary" href="signup.html">Sign up</a></span>
+          <span data-auth="in" hidden><span class="hello">Hi, <span id="navName"></span></span><button id="logoutBtn" class="btn btn-ghost" type="button">Log out</button></span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+
+  <main id="main" class="container section">
+    <div class="page-head">
+      <h1 id="dashTitle">My dashboard</h1>
+      <p class="lead">Follow your reports and claims in one place.</p>
+    </div>
+    <div id="dash"></div>
+  </main>
+
+  <!-- Footer: the same on every page -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p><strong>Talash</strong> <span lang="ur" dir="rtl">(تلاش)</span></p>
+        <p>Find it. Claim it. Get it back.</p>
+        <p class="muted">A student project for Human Computer Interaction. All items and accounts are sample data.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="browse.html">Browse</a></li>
+          <li><a href="report-lost.html">Report lost</a></li>
+          <li><a href="report-found.html">Report found</a></li>
+          <li><a href="about.html">About and pricing</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    var user = requireLogin();
+    if (user) draw();
+
+    function rowFor(item, extra) {
+      return '<li class="row-card">' + picHTML(item, 'mini') +
+        '<div><h3><a href="item.html?id=' + encodeURIComponent(item.id) + '">' + escapeHTML(item.name) + '</a></h3>' +
+        '<p>' + escapeHTML(item.place) + ', ' + escapeHTML(formatDate(item.date)) + '</p>' + (extra || '') + '</div>' +
+        '<div>' + statusBadge(item.status) + '</div></li>';
+    }
+
+    function draw() {
+      $('#dashTitle').textContent = 'Hello, ' + user.name.split(' ')[0];
+      var mine = getItems().filter(function (i) { return i.owner === user.email; });
+      var lost = mine.filter(function (i) { return i.kind === 'lost'; });
+      var found = mine.filter(function (i) { return i.kind === 'found'; });
+      var claims = getClaims().filter(function (c) { return c.email === user.email; }).reverse();
+
+      var html = '<div class="stats">' +
+        '<div class="stat"><strong>' + lost.length + '</strong>Lost reports</div>' +
+        '<div class="stat"><strong>' + found.length + '</strong>Found reports</div>' +
+        '<div class="stat"><strong>' + claims.length + '</strong>Claims sent</div>' +
+        '<div class="stat"><strong>' + claims.filter(function (c) { return c.status === 'Approved'; }).length + '</strong>Claims approved</div></div>';
+
+      // My claims
+      html += '<section aria-labelledby="h-claims" style="margin-bottom:32px"><h2 id="h-claims">My claims</h2>';
+      if (!claims.length) {
+        html += '<div class="empty"><p>You have not claimed anything yet. Browse the found items and claim yours.</p><a class="btn btn-primary" href="browse.html">Browse found items</a></div>';
+      } else {
+        html += '<ul class="list">' + claims.map(function (c) {
+          var item = getItem(c.itemId);
+          if (!item) return '';
+          var extra = '<p>Claim sent ' + escapeHTML(formatDate(c.date)) + '</p>';
+          if (c.status === 'Approved') extra += '<div class="unlocked"><p><strong>Approved.</strong> ' + escapeHTML(item.privateNote) + '</p><p><strong>Collect it from:</strong> ' + escapeHTML(item.pickup) + '. Bring your student card.</p></div>';
+          if (c.status === 'Rejected') extra += '<p class="error-msg"><span class="error-tag">Rejected:</span> ' + escapeHTML(c.note || 'Your answer did not match.') + ' Visit the Security Office if you think this is a mistake.</p>';
+          if (c.status === 'Returned') extra += '<p>This item was returned to you. Thank you for using Talash.</p>';
+          return '<li class="row-card">' + picHTML(item, 'mini') +
+            '<div><h3><a href="item.html?id=' + encodeURIComponent(item.id) + '">' + escapeHTML(item.name) + '</a></h3>' + extra + '</div>' +
+            '<div>' + statusBadge(c.status) + '</div></li>';
+        }).join('') + '</ul>';
+      }
+      html += '</section>';
+
+      // My lost reports
+      html += '<section aria-labelledby="h-lost" style="margin-bottom:32px"><h2 id="h-lost">My lost reports</h2>';
+      html += lost.length ? '<ul class="list">' + lost.map(function (i) { return rowFor(i); }).join('') + '</ul>'
+        : '<div class="empty"><p>No lost reports yet. Lost something? Tell us and we will keep looking.</p><a class="btn btn-accent" href="report-lost.html">Report a lost item</a></div>';
+      html += '</section>';
+
+      // My found reports
+      html += '<section aria-labelledby="h-found" style="margin-bottom:32px"><h2 id="h-found">My found reports</h2>';
+      html += found.length ? '<ul class="list">' + found.map(function (i) { return rowFor(i); }).join('') + '</ul>'
+        : '<div class="empty"><p>You have not reported a found item yet.</p><a class="btn btn-ghost" href="report-found.html">Report a found item</a></div>';
+      html += '</section>';
+
+      html += '<p class="muted">Testing the website? <button type="button" id="reset" class="btn btn-ghost">Reset demo data</button></p>';
+      $('#dash').innerHTML = html;
+
+      $('#reset').addEventListener('click', function () {
+        confirmDialog({ title: 'Reset all demo data?', message: 'This removes your new reports, claims and accounts, and brings back the sample items. You will be logged out.',
+                        confirmText: 'Reset data', cancelText: 'Keep my data', danger: true }).then(function (yes) {
+          if (!yes) return;
+          resetDemoData(); endSession();
+          flashAndGo('Demo data was reset. Log in again to continue.', 'login.html');
+        });
+      });
+    }
+  </script>
+</body>
+</html>

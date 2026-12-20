@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up - Talash</title>
+  <meta name="description" content="Create a Talash account with your university email.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 6h15l7 7v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z' fill='%233B3F9E'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Header: the same on every page -->
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="index.html" aria-label="Talash, go to the home page">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h15l7 7v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#3B3F9E"/><circle cx="21.5" cy="10.5" r="1.8" fill="#FFFFFF"/><circle cx="13" cy="17.5" r="4.2" fill="none" stroke="#FFFFFF" stroke-width="2"/><path d="M16.2 20.7L20.5 25" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span class="brand-name">Talash</span>
+        <span class="brand-ur" lang="ur" dir="rtl">تلاش</span>
+      </a>
+      <button id="navToggle" class="btn btn-ghost nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
+      <nav id="siteNav" class="site-nav" aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="browse.html">Browse</a></li>
+          <li><a href="report-lost.html">Report lost</a></li>
+          <li><a href="report-found.html">Report found</a></li>
+          <li data-auth="in" hidden><a href="dashboard.html">Dashboard</a></li>
+          <li data-role="admin" hidden><a href="admin.html">Admin</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+        <div class="nav-actions">
+          <span data-auth="out"><a class="btn btn-ghost" href="login.html">Log in</a><a class="btn btn-primary" href="signup.html">Sign up</a></span>
+          <span data-auth="in" hidden><span class="hello">Hi, <span id="navName"></span></span><button id="logoutBtn" class="btn btn-ghost" type="button">Log out</button></span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+
+  <main id="main" class="container section">
+    <div class="narrow">
+      <h1>Create your account</h1>
+      <p class="lead">Use your university email so that staff know you are part of the campus.</p>
+      <form id="signupForm" class="panel" novalidate>
+        <p class="form-summary alert alert-error" role="alert" hidden></p>
+        <p class="required-note">All fields are required.</p>
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" type="text" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="email">University email</label>
+          <p class="hint">It must end with .edu.pk, for example name@uni.edu.pk</p>
+          <input id="email" type="email" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <p class="hint">At least 8 characters.</p>
+          <input id="password" type="password" autocomplete="new-password">
+        </div>
+        <div class="field">
+          <label for="password2">Type the password again</label>
+          <input id="password2" type="password" autocomplete="new-password">
+        </div>
+        <label class="check"><input type="checkbox" id="showPw"> Show passwords</label>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Create account</button>
+          <a class="btn btn-ghost" href="login.html">I already have an account</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- Footer: the same on every page -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p><strong>Talash</strong> <span lang="ur" dir="rtl">(تلاش)</span></p>
+        <p>Find it. Claim it. Get it back.</p>
+        <p class="muted">A student project for Human Computer Interaction. All items and accounts are sample data.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="browse.html">Browse</a></li>
+          <li><a href="report-lost.html">Report lost</a></li>
+          <li><a href="report-found.html">Report found</a></li>
+          <li><a href="about.html">About and pricing</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    var form = $('#signupForm');
+
+    $('#showPw').addEventListener('change', function () {
+      var type = this.checked ? 'text' : 'password';
+      $('#password').type = type;
+      $('#password2').type = type;
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      clearAllErrors(form);
+      var name = $('#name').value.trim();
+      var email = $('#email').value.trim().toLowerCase();
+      var pw = $('#password').value;
+      var pw2 = $('#password2').value;
+      var errors = [];
+
+      if (name.length < 2) errors.push([$('#name'), 'Enter your full name.']);
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+        errors.push([$('#email'), 'Enter a valid email address, like name@uni.edu.pk.']);
+      } else if (!/\.edu\.pk$/.test(email)) {
+        errors.push([$('#email'), 'Use your university email. It should end with .edu.pk.']);
+      } else if (getUsers().some(function (u) { return u.email === email; })) {
+        errors.push([$('#email'), 'This email already has an account. Log in instead.']);
+      }
+      if (pw.length < 8) errors.push([$('#password'), 'Use at least 8 characters.']);
+      if (pw2 !== pw) errors.push([$('#password2'), 'The two passwords do not match.']);
+
+      if (errors.length) { showErrors(form, errors); return; }
+
+      var user = { name: name, email: email, password: pw, role: 'student' };
+      var users = getUsers();
+      users.push(user);
+      saveUsers(users);
+      startSession(user);
+      flashAndGo('Account created. Welcome to Talash, ' + name.split(' ')[0] + '.', 'index.html');
+    });
+  </script>
+</body>
+</html>

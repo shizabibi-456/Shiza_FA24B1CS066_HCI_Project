@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home - Talash</title>
+  <meta name="description" content="Talash is a lost and found portal for university campuses. Find it. Claim it. Get it back.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 6h15l7 7v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z' fill='%233B3F9E'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Header: the same on every page -->
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="index.html" aria-label="Talash, go to the home page">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h15l7 7v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#3B3F9E"/><circle cx="21.5" cy="10.5" r="1.8" fill="#FFFFFF"/><circle cx="13" cy="17.5" r="4.2" fill="none" stroke="#FFFFFF" stroke-width="2"/><path d="M16.2 20.7L20.5 25" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span class="brand-name">Talash</span>
+        <span class="brand-ur" lang="ur" dir="rtl">تلاش</span>
+      </a>
+      <button id="navToggle" class="btn btn-ghost nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
+      <nav id="siteNav" class="site-nav" aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="browse.html">Browse</a></li>
+          <li><a href="report-lost.html">Report lost</a></li>
+          <li><a href="report-found.html">Report found</a></li>
+          <li data-auth="in" hidden><a href="dashboard.html">Dashboard</a></li>
+          <li data-role="admin" hidden><a href="admin.html">Admin</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+        <div class="nav-actions">
+          <span data-auth="out"><a class="btn btn-ghost" href="login.html">Log in</a><a class="btn btn-primary" href="signup.html">Sign up</a></span>
+          <span data-auth="in" hidden><span class="hello">Hi, <span id="navName"></span></span><button id="logoutBtn" class="btn btn-ghost" type="button">Log out</button></span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+
+  <main id="main">
+    <section class="container hero">
+      <div>
+        <h1>Lost something on campus? Look here first.</h1>
+        <p class="lead">Talash is one place where students report lost items, list what they found, and get things back to the right owner.</p>
+        <form class="search-form" action="browse.html" method="get" role="search">
+          <label for="q">What did you lose?</label>
+          <div class="search-row">
+            <input id="q" name="q" type="search" placeholder="Example: black wallet, keys, calculator" autocomplete="off">
+            <button class="btn btn-primary" type="submit">Search found items</button>
+          </div>
+        </form>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="report-lost.html">Report a lost item</a>
+          <a class="btn btn-ghost" href="report-found.html">I found something</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <article class="ticket demo-ticket">
+          <div class="ticket-stub"><div class="pic"><span>👛</span></div></div>
+          <div class="ticket-body">
+            <h3>Black leather wallet</h3>
+            <ul class="meta"><li>Place: Library</li><li>Found: yesterday</li></ul>
+            <span class="badge badge-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>Available</span></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container section" aria-labelledby="catTitle">
+      <h2 id="catTitle">Browse by category</h2>
+      <ul class="chip-row" id="cats"></ul>
+    </section>
+
+    <section class="container section" aria-labelledby="recentTitle">
+      <div class="section-head">
+        <h2 id="recentTitle">Recently found</h2>
+        <a href="browse.html">See all found items</a>
+      </div>
+      <div class="ticket-grid" id="recent"></div>
+    </section>
+
+    <section class="container section" aria-labelledby="howTitle">
+      <h2 id="howTitle">How Talash works</h2>
+      <ol class="steps">
+        <li><h3>Find it</h3><p>Search the list of found items, or report what you lost so others can help.</p></li>
+        <li><h3>Claim it</h3><p>Answer a private question that only the real owner can answer. Staff check your answer.</p></li>
+        <li><h3>Get it back</h3><p>Once your claim is approved, collect the item from the Security Office.</p></li>
+      </ol>
+    </section>
+  </main>
+
+  <!-- Footer: the same on every page -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p><strong>Talash</strong> <span lang="ur" dir="rtl">(تلاش)</span></p>
+        <p>Find it. Claim it. Get it back.</p>
+        <p class="muted">A student project for Human Computer Interaction. All items and accounts are sample data.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="browse.html">Browse</a></li>
+          <li><a href="report-lost.html">Report lost</a></li>
+          <li><a href="report-found.html">Report found</a></li>
+          <li><a href="about.html">About and pricing</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    // Category buttons
+    $('#cats').innerHTML = CATEGORIES.map(function (c) {
+      return '<li><a class="chip" href="browse.html?cat=' + encodeURIComponent(c) + '">' + escapeHTML(c) + '</a></li>';
+    }).join('');
+
+    // The 6 newest found items that are not returned yet
+    var recent = getItems()
+      .filter(function (i) { return i.kind === 'found' && i.status !== 'Returned'; })
+      .sort(function (a, b) { return b.date.localeCompare(a.date); })
+      .slice(0, 6);
+    $('#recent').innerHTML = recent.map(ticketHTML).join('');
+  </script>
+</body>
+</html>

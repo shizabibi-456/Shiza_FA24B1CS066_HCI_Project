@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browse found items - Talash</title>
+  <meta name="description" content="Search and filter items found on campus.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 6h15l7 7v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z' fill='%233B3F9E'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Header: the same on every page -->
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="index.html" aria-label="Talash, go to the home page">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h15l7 7v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#3B3F9E"/><circle cx="21.5" cy="10.5" r="1.8" fill="#FFFFFF"/><circle cx="13" cy="17.5" r="4.2" fill="none" stroke="#FFFFFF" stroke-width="2"/><path d="M16.2 20.7L20.5 25" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span class="brand-name">Talash</span>
+        <span class="brand-ur" lang="ur" dir="rtl">تلاش</span>
+      </a>
+      <button id="navToggle" class="btn btn-ghost nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
+      <nav id="siteNav" class="site-nav" aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="browse.html">Browse</a></li>
+          <li><a href="report-lost.html">Report lost</a></li>
+          <li><a href="report-found.html">Report found</a></li>
+          <li data-auth="in" hidden><a href="dashboard.html">Dashboard</a></li>
+          <li data-role="admin" hidden><a href="admin.html">Admin</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+        <div class="nav-actions">
+          <span data-auth="out"><a class="btn btn-ghost" href="login.html">Log in</a><a class="btn btn-primary" href="signup.html">Sign up</a></span>
+          <span data-auth="in" hidden><span class="hello">Hi, <span id="navName"></span></span><button id="logoutBtn" class="btn btn-ghost" type="button">Log out</button></span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+
+  <main id="main" class="container section">
+    <div class="page-head">
+      <h1>Browse found items</h1>
+      <p class="lead">Items that students and staff have handed in. Private details stay hidden until a claim is verified.</p>
+    </div>
+
+    <form id="filters" class="filters" role="search" aria-label="Filter found items">
+      <div class="field">
+        <label for="q">Search by name or description</label>
+        <input id="q" type="search" placeholder="Example: wallet" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="cat">Category</label>
+        <select id="cat"></select>
+      </div>
+      <div class="field">
+        <label for="place">Place</label>
+        <select id="place"></select>
+      </div>
+      <div class="field">
+        <label for="when">Date found</label>
+        <select id="when">
+          <option value="">Any time</option>
+          <option value="1">Today and yesterday</option>
+          <option value="7">Last 7 days</option>
+          <option value="30">Last 30 days</option>
+        </select>
+      </div>
+      <button type="button" id="clear" class="btn btn-ghost">Clear filters</button>
+    </form>
+
+    <p id="count" class="result-count" role="status"></p>
+    <div id="results" class="ticket-grid"></div>
+    <div id="empty" class="empty" hidden>
+      <h2>No items match your search</h2>
+      <p>Try fewer filters or a shorter word. If you cannot find your item, report it as lost and we will keep looking.</p>
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" id="clear2">Clear filters</button>
+        <a class="btn btn-accent" href="report-lost.html">Report a lost item</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer: the same on every page -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p><strong>Talash</strong> <span lang="ur" dir="rtl">(تلاش)</span></p>
+        <p>Find it. Claim it. Get it back.</p>
+        <p class="muted">A student project for Human Computer Interaction. All items and accounts are sample data.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="browse.html">Browse</a></li>
+          <li><a href="report-lost.html">Report lost</a></li>
+          <li><a href="report-found.html">Report found</a></li>
+          <li><a href="about.html">About and pricing</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    var q = $('#q'), cat = $('#cat'), place = $('#place'), when = $('#when');
+
+    // Fill the two drop-down lists
+    cat.innerHTML = '<option value="">All categories</option>' + CATEGORIES.map(function (c) { return '<option>' + escapeHTML(c) + '</option>'; }).join('');
+    place.innerHTML = '<option value="">All places</option>' + PLACES.map(function (p) { return '<option>' + escapeHTML(p) + '</option>'; }).join('');
+
+    // Start with what the user typed on the home page, if anything
+    if (getParam('q')) q.value = getParam('q');
+    if (getParam('cat') && CATEGORIES.indexOf(getParam('cat')) !== -1) cat.value = getParam('cat');
+
+    function daysOld(iso) { return Math.round((parseISO(localISO(new Date())) - parseISO(iso)) / 86400000); }
+
+    function showResults() {
+      var text = q.value.trim().toLowerCase();
+      var list = getItems().filter(function (i) {
+        if (i.kind !== 'found' || i.status === 'Returned') return false;
+        if (cat.value && i.category !== cat.value) return false;
+        if (place.value && i.place !== place.value) return false;
+        if (when.value && daysOld(i.date) > Number(when.value)) return false;
+        if (text && (i.name + ' ' + i.description + ' ' + i.category).toLowerCase().indexOf(text) === -1) return false;
+        return true;
+      }).sort(function (a, b) { return b.date.localeCompare(a.date); });
+
+      $('#results').innerHTML = list.map(ticketHTML).join('');
+      $('#empty').hidden = list.length > 0;
+      $('#count').textContent = list.length === 1 ? '1 item found' : list.length + ' items found';
+    }
+
+    function clearFilters() { q.value = ''; cat.value = ''; place.value = ''; when.value = ''; showResults(); q.focus(); }
+
+    ['input', 'change'].forEach(function (ev) { $('#filters').addEventListener(ev, showResults); });
+    $('#filters').addEventListener('submit', function (e) { e.preventDefault(); });
+    $('#clear').addEventListener('click', clearFilters);
+    $('#clear2').addEventListener('click', clearFilters);
+    showResults();
+  </script>
+</body>
+</html>

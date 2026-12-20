@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Item details - Talash</title>
+  <meta name="description" content="Details of an item on Talash.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 6h15l7 7v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z' fill='%233B3F9E'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Header: the same on every page -->
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="index.html" aria-label="Talash, go to the home page">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h15l7 7v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#3B3F9E"/><circle cx="21.5" cy="10.5" r="1.8" fill="#FFFFFF"/><circle cx="13" cy="17.5" r="4.2" fill="none" stroke="#FFFFFF" stroke-width="2"/><path d="M16.2 20.7L20.5 25" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span class="brand-name">Talash</span>
+        <span class="brand-ur" lang="ur" dir="rtl">تلاش</span>
+      </a>
+      <button id="navToggle" class="btn btn-ghost nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
+      <nav id="siteNav" class="site-nav" aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="browse.html">Browse</a></li>
+          <li><a href="report-lost.html">Report lost</a></li>
+          <li><a href="report-found.html">Report found</a></li>
+          <li data-auth="in" hidden><a href="dashboard.html">Dashboard</a></li>
+          <li data-role="admin" hidden><a href="admin.html">Admin</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+        <div class="nav-actions">
+          <span data-auth="out"><a class="btn btn-ghost" href="login.html">Log in</a><a class="btn btn-primary" href="signup.html">Sign up</a></span>
+          <span data-auth="in" hidden><span class="hello">Hi, <span id="navName"></span></span><button id="logoutBtn" class="btn btn-ghost" type="button">Log out</button></span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+
+  <main id="main" class="container section">
+    <p class="back"><a class="btn btn-ghost" href="browse.html" data-back>Back</a></p>
+    <div id="itemRoot"></div>
+  </main>
+
+  <!-- Footer: the same on every page -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p><strong>Talash</strong> <span lang="ur" dir="rtl">(تلاش)</span></p>
+        <p>Find it. Claim it. Get it back.</p>
+        <p class="muted">A student project for Human Computer Interaction. All items and accounts are sample data.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="browse.html">Browse</a></li>
+          <li><a href="report-lost.html">Report lost</a></li>
+          <li><a href="report-found.html">Report found</a></li>
+          <li><a href="about.html">About and pricing</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    var item = getItem(getParam('id'));
+    var user = currentUser();
+    var root = $('#itemRoot');
+
+    if (!item) {
+      document.title = 'Item not found - Talash';
+      root.innerHTML = '<div class="empty"><h1>We could not find that item</h1>' +
+        '<p>It may have been returned or removed. Go back to the list and choose another item.</p>' +
+        '<a class="btn btn-primary" href="browse.html">Browse found items</a></div>';
+    } else {
+      document.title = item.name + ' - Talash';
+      root.innerHTML = buildDetails();
+    }
+
+    function buildDetails() {
+      var myClaim = user ? getClaims().filter(function (c) { return c.itemId === item.id && c.email === user.email; }).pop() : null;
+      var mine = user && item.owner === user.email;
+      var isFound = item.kind === 'found';
+
+      var html = '<div class="detail">' + picHTML(item, 'large') + '<div>' +
+        '<h1>' + escapeHTML(item.name) + '</h1>' + statusBadge(item.status) +
+        '<dl class="facts">' +
+          '<dt>Type</dt><dd>' + (isFound ? 'Found item' : 'Lost report') + '</dd>' +
+          '<dt>Category</dt><dd>' + escapeHTML(item.category) + '</dd>' +
+          '<dt>' + (isFound ? 'Found at' : 'Last seen at') + '</dt><dd>' + escapeHTML(item.place) + '</dd>' +
+          '<dt>Date</dt><dd>' + escapeHTML(formatDate(item.date)) + ' (' + escapeHTML(daysAgoText(item.date)) + ')</dd>' +
+        '</dl>' +
+        '<p>' + escapeHTML(item.description) + '</p>';
+
+      if (isFound) {
+        if (myClaim && myClaim.status === 'Approved') {
+          html += '<section class="unlocked" aria-labelledby="openTitle"><h2 id="openTitle">Your claim is approved</h2>' +
+            '<p>' + escapeHTML(item.privateNote) + '</p>' +
+            '<p><strong>Collect it from:</strong> ' + escapeHTML(item.pickup) + '. Bring your student card.</p></section>';
+        } else if (!mine) {
+          html += '<section class="locked" aria-labelledby="lockTitle"><h2 id="lockTitle">' + ICONS.lock + 'Private details are hidden</h2>' +
+            '<p>To protect the owner, the contents and pick-up details stay hidden. They open for a verified owner after staff approve a claim.</p></section>';
+        } else {
+          html += '<section class="unlocked" aria-labelledby="mineTitle"><h2 id="mineTitle">You reported this item</h2>' +
+            '<p>Your private check question: ' + escapeHTML(item.question) + '</p><p>Drop-off: ' + escapeHTML(item.pickup) + '</p></section>';
+        }
+
+        // What the user can do next
+        if (item.status === 'Returned') {
+          html += '<p class="alert alert-ok">This item has been returned to its owner.</p>';
+        } else if (mine) {
+          html += '<a class="btn btn-ghost" href="dashboard.html">Go to my dashboard</a>';
+        } else if (myClaim && myClaim.status === 'Pending') {
+          html += '<p class="alert alert-info">You already sent a claim for this item. Status: ' + statusBadge('Pending') + '</p>' +
+                  '<a class="btn btn-ghost" href="dashboard.html">See my claims</a>';
+        } else if (myClaim && myClaim.status === 'Rejected') {
+          html += '<p class="alert alert-error">Your claim for this item was rejected. If you think this is a mistake, visit the Security Office.</p>';
+        } else if (item.status === 'Reserved') {
+          html += '<p class="alert alert-info">A verified owner has already been approved for this item, so it is reserved.</p>';
+        } else if (item.status === 'Available' && !(myClaim && myClaim.status === 'Approved')) {
+          if (user) {
+            html += '<a class="btn btn-accent" href="claim.html?id=' + encodeURIComponent(item.id) + '">Claim this item</a>';
+          } else {
+            html += '<a class="btn btn-accent" href="login.html?reason=login&next=' + encodeURIComponent('claim.html?id=' + item.id) + '">Log in to claim this item</a>';
+          }
+        }
+      } else {
+        // A lost report
+        if (mine) {
+          html += '<p class="alert alert-info">This is your lost report. We will tell you here if a matching item is found.</p>' +
+                  '<a class="btn btn-ghost" href="dashboard.html">Go to my dashboard</a>';
+        } else {
+          html += '<p class="alert alert-info">Did you find this? Hand it to the Security Office and add it to the found list.</p>' +
+                  '<a class="btn btn-accent" href="report-found.html">Report a found item</a>';
+        }
+      }
+      return html + '</div></div>';
+    }
+  </script>
+</body>
+</html>

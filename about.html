@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About and pricing - Talash</title>
+  <meta name="description" content="How Talash works for universities, plans and prices.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 6h15l7 7v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z' fill='%233B3F9E'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Header: the same on every page -->
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="index.html" aria-label="Talash, go to the home page">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h15l7 7v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#3B3F9E"/><circle cx="21.5" cy="10.5" r="1.8" fill="#FFFFFF"/><circle cx="13" cy="17.5" r="4.2" fill="none" stroke="#FFFFFF" stroke-width="2"/><path d="M16.2 20.7L20.5 25" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span class="brand-name">Talash</span>
+        <span class="brand-ur" lang="ur" dir="rtl">تلاش</span>
+      </a>
+      <button id="navToggle" class="btn btn-ghost nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
+      <nav id="siteNav" class="site-nav" aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="browse.html">Browse</a></li>
+          <li><a href="report-lost.html">Report lost</a></li>
+          <li><a href="report-found.html">Report found</a></li>
+          <li data-auth="in" hidden><a href="dashboard.html">Dashboard</a></li>
+          <li data-role="admin" hidden><a href="admin.html">Admin</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+        <div class="nav-actions">
+          <span data-auth="out"><a class="btn btn-ghost" href="login.html">Log in</a><a class="btn btn-primary" href="signup.html">Sign up</a></span>
+          <span data-auth="in" hidden><span class="hello">Hi, <span id="navName"></span></span><button id="logoutBtn" class="btn btn-ghost" type="button">Log out</button></span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+
+  <main id="main" class="container section">
+    <div class="page-head">
+      <h1>One lost and found for the whole campus</h1>
+      <p class="lead">Find it. Claim it. Get it back. Talash replaces messy WhatsApp groups with one safe record that students and staff can trust.</p>
+    </div>
+
+    <section aria-labelledby="whyTitle" class="section" style="padding-top:0">
+      <h2 id="whyTitle">Why universities use Talash</h2>
+      <ul>
+        <li>Students can search found items without asking in ten different groups.</li>
+        <li>Private details stay hidden, so strangers cannot claim items that are not theirs.</li>
+        <li>Staff see every claim in one panel and can approve or reject it in a few clicks.</li>
+        <li>Each university gets its own portal with its own campus places.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="priceTitle" class="section" style="padding-top:0">
+      <h2 id="priceTitle">Plans for universities</h2>
+      <p class="muted">These prices are sample values for this student project.</p>
+      <div class="plans">
+        <article class="plan">
+          <h3>Starter</h3>
+          <p class="price">Rs 15,000 per month</p>
+          <p>For one small campus.</p>
+          <ul><li>Up to 3,000 students</li><li>Staff panel for 2 users</li><li>Email support</li></ul>
+        </article>
+        <article class="plan featured">
+          <h3>Campus</h3>
+          <p class="price">Rs 35,000 per month</p>
+          <p>For one large campus.</p>
+          <ul><li>Up to 15,000 students</li><li>Staff panel for 10 users</li><li>Reports on returned items</li><li>Phone and email support</li></ul>
+        </article>
+        <article class="plan">
+          <h3>Multi-campus</h3>
+          <p class="price">Custom price</p>
+          <p>For a university with many campuses.</p>
+          <ul><li>Unlimited students</li><li>One portal per campus</li><li>Dedicated support person</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="faqTitle" class="section" style="padding-top:0">
+      <h2 id="faqTitle">Questions and answers</h2>
+      <details><summary>How do you stop false claims?</summary><p>The finder writes a private question. The claimant must answer it, and staff compare both answers before approving.</p></details>
+      <details><summary>Who can see private details?</summary><p>Only staff, and the student whose claim was approved.</p></details>
+      <details><summary>What happens to an item nobody claims?</summary><p>It stays on the found list. Each university can set its own rule for old items.</p></details>
+      <details><summary>Do students need an account?</summary><p>Yes. A university email makes sure only campus members can report and claim.</p></details>
+    </section>
+
+    <section aria-labelledby="demoTitle" class="section" style="padding-top:0">
+      <h2 id="demoTitle">Ask for a demo</h2>
+      <div class="narrow" id="demoArea">
+        <form id="demoForm" class="panel" novalidate>
+          <p class="form-summary alert alert-error" role="alert" hidden></p>
+          <div class="field"><label for="uni">University name</label><input id="uni" type="text"></div>
+          <div class="field"><label for="contact">Contact email</label><input id="contact" type="email"></div>
+          <div class="field"><label for="msg">What would you like to see?</label><textarea id="msg"></textarea></div>
+          <button class="btn btn-primary" type="submit">Send demo request</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer: the same on every page -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p><strong>Talash</strong> <span lang="ur" dir="rtl">(تلاش)</span></p>
+        <p>Find it. Claim it. Get it back.</p>
+        <p class="muted">A student project for Human Computer Interaction. All items and accounts are sample data.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="browse.html">Browse</a></li>
+          <li><a href="report-lost.html">Report lost</a></li>
+          <li><a href="report-found.html">Report found</a></li>
+          <li><a href="about.html">About and pricing</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    var form = $('#demoForm');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      clearAllErrors(form);
+      var errors = [];
+      if ($('#uni').value.trim().length < 3) errors.push([$('#uni'), 'Enter the name of the university.']);
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#contact').value.trim())) errors.push([$('#contact'), 'Enter a valid email address.']);
+      if ($('#msg').value.trim().length < 10) errors.push([$('#msg'), 'Write at least 10 characters.']);
+      if (errors.length) { showErrors(form, errors); return; }
+      $('#demoArea').innerHTML = '<div class="alert alert-ok" role="status" tabindex="-1" id="demoDone">Thank you. This is a sample form, so nothing was sent. In the real product we would reply within 2 working days.</div>';
+      $('#demoDone').focus();
+      toast('Demo request received.');
+    });
+  </script>
+</body>
+</html>

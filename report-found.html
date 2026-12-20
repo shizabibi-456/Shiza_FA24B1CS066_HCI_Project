@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report a found item - Talash</title>
+  <meta name="description" content="Tell Talash about an item you found on campus.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 6h15l7 7v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z' fill='%233B3F9E'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Header: the same on every page -->
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="index.html" aria-label="Talash, go to the home page">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h15l7 7v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#3B3F9E"/><circle cx="21.5" cy="10.5" r="1.8" fill="#FFFFFF"/><circle cx="13" cy="17.5" r="4.2" fill="none" stroke="#FFFFFF" stroke-width="2"/><path d="M16.2 20.7L20.5 25" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span class="brand-name">Talash</span>
+        <span class="brand-ur" lang="ur" dir="rtl">تلاش</span>
+      </a>
+      <button id="navToggle" class="btn btn-ghost nav-toggle" type="button" aria-expanded="false" aria-controls="siteNav">Menu</button>
+      <nav id="siteNav" class="site-nav" aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="browse.html">Browse</a></li>
+          <li><a href="report-lost.html">Report lost</a></li>
+          <li><a href="report-found.html">Report found</a></li>
+          <li data-auth="in" hidden><a href="dashboard.html">Dashboard</a></li>
+          <li data-role="admin" hidden><a href="admin.html">Admin</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+        <div class="nav-actions">
+          <span data-auth="out"><a class="btn btn-ghost" href="login.html">Log in</a><a class="btn btn-primary" href="signup.html">Sign up</a></span>
+          <span data-auth="in" hidden><span class="hello">Hi, <span id="navName"></span></span><button id="logoutBtn" class="btn btn-ghost" type="button">Log out</button></span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+
+  <main id="main" class="container section">
+    <p class="back"><a class="btn btn-ghost" href="index.html" data-back>Back</a></p>
+    <div class="narrow" id="foundArea">
+      <h1>Report a found item</h1>
+      <p class="lead">Thank you for helping. Describe the item in general words. Keep one detail private, so that only the real owner can claim it.</p>
+      <form id="foundForm" class="panel" novalidate>
+        <p class="form-summary alert alert-error" role="alert" hidden></p>
+        <p class="required-note">All fields are required.</p>
+        <div class="field">
+          <label for="name">What did you find?</label>
+          <input id="name" type="text" placeholder="Example: Silver keys">
+        </div>
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category"></select>
+        </div>
+        <div class="field">
+          <label for="place">Where did you find it?</label>
+          <select id="place"></select>
+        </div>
+        <div class="field">
+          <label for="date">Date you found it</label>
+          <input id="date" type="date">
+        </div>
+        <div class="field">
+          <label for="description">Describe it</label>
+          <p class="hint">Public description. Do not include the private detail below.</p>
+          <textarea id="description"></textarea>
+        </div>
+        <div class="field">
+          <label for="question">Private check question</label>
+          <p class="hint">Ask something only the owner can answer, for example: What colour is the card inside?</p>
+          <input id="question" type="text">
+        </div>
+        <div class="field">
+          <label for="answer">Correct answer to your question</label>
+          <p class="hint">Only staff can see this.</p>
+          <input id="answer" type="text">
+        </div>
+        <div class="field">
+          <label for="pickup">Where is the item now?</label>
+          <select id="pickup"></select>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-accent" type="submit">Submit found report</button>
+          <a class="btn btn-ghost" href="index.html">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- Footer: the same on every page -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p><strong>Talash</strong> <span lang="ur" dir="rtl">(تلاش)</span></p>
+        <p>Find it. Claim it. Get it back.</p>
+        <p class="muted">A student project for Human Computer Interaction. All items and accounts are sample data.</p>
+      </div>
+      <nav aria-label="Footer">
+        <ul class="footer-links">
+          <li><a href="browse.html">Browse</a></li>
+          <li><a href="report-lost.html">Report lost</a></li>
+          <li><a href="report-found.html">Report found</a></li>
+          <li><a href="about.html">About and pricing</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    var user = requireLogin();
+    if (user) {
+      var form = $('#foundForm');
+      $('#category').innerHTML = '<option value="">Choose a category</option>' + CATEGORIES.map(function (c) { return '<option>' + escapeHTML(c) + '</option>'; }).join('');
+      $('#place').innerHTML = '<option value="">Choose a place</option>' + PLACES.map(function (p) { return '<option>' + escapeHTML(p) + '</option>'; }).join('');
+      $('#pickup').innerHTML = '<option value="">Choose where it is</option>' + PICKUP_POINTS.map(function (p) { return '<option>' + escapeHTML(p) + '</option>'; }).join('');
+      $('#date').max = localISO(new Date());
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearAllErrors(form);
+        var v = {
+          name: $('#name').value.trim(), category: $('#category').value, place: $('#place').value, date: $('#date').value,
+          description: $('#description').value.trim(), question: $('#question').value.trim(),
+          answer: $('#answer').value.trim(), pickup: $('#pickup').value
+        };
+        var errors = [];
+        if (v.name.length < 3) errors.push([$('#name'), 'Enter what you found, for example: Silver keys.']);
+        if (!v.category) errors.push([$('#category'), 'Choose a category.']);
+        if (!v.place) errors.push([$('#place'), 'Choose the place where you found it.']);
+        if (!v.date) errors.push([$('#date'), 'Choose the date you found it.']);
+        else if (v.date > localISO(new Date())) errors.push([$('#date'), 'The date cannot be in the future.']);
+        if (v.description.length < 10) errors.push([$('#description'), 'Write at least 10 characters, for example the colour and size.']);
+        if (v.question.length < 8) errors.push([$('#question'), 'Write a clear question, for example: What colour is the card inside?']);
+        if (!v.answer) errors.push([$('#answer'), 'Write the correct answer to your question.']);
+        if (!v.pickup) errors.push([$('#pickup'), 'Choose where the item is now.']);
+        if (errors.length) { showErrors(form, errors); return; }
+
+        var items = getItems();
+        items.push({ id: uid('f'), kind: 'found', name: v.name, category: v.category, place: v.place, date: v.date,
+                     description: v.description, emoji: CATEGORY_EMOJI[v.category], question: v.question, answer: v.answer,
+                     privateNote: 'Answer to the check question: "' + v.answer + '".', pickup: v.pickup,
+                     owner: user.email, status: 'Available' });
+        saveItems(items);
+        toast('Found report saved. Thank you.');
+
+        $('#foundArea').innerHTML = '<div class="panel" role="status"><h1 tabindex="-1" id="doneTitle">Thank you for reporting it</h1>' +
+          '<p>Status: ' + statusBadge('Available') + '</p>' +
+          '<p>Your item is now on the found list. Please keep it safe or hand it to the Security Office soon.</p>' +
+          '<div class="form-actions"><a class="btn btn-primary" href="dashboard.html">Go to my dashboard</a>' +
+          '<a class="btn btn-ghost" href="browse.html">Browse found items</a></div></div>';
+        $('#doneTitle').focus();
+      });
+    }
+  </script>
+</body>
+</html>
